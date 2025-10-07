@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{%block title%}Register{%endblock%}
+
+{% block body %}
+
+
+<section class="vh-100" style="background-color: #508bfc;">
+  <div class="container py-5 h-100">
+    <div class="row d-flex justify-content-center align-items-center h-100">
+      <div class="col-12 col-md-8 col-lg-6 col-xl-5">
+        <div class="card shadow-2-strong" style="border-radius: 1rem;">
+          <div class="card-body p-5 text-center">
+
+            <h3>PaySmart</h3>
+            <h5 class="mb-5">Register</h5>
+            <form action="{{ url_for('register') }}" method="POST">
+
+                <div class="form-outline" data-mdb-input-init>
+                    <input type="text" name="user_fname" id="user_fname" class="form-control" />
+                    <label class="form-label" for="typeText">Firstname</label>
+                </div>
+
+                <div class="form-outline" data-mdb-input-init>
+                    <input type="text" name="user_lname" id="user_lname" class="form-control" />
+                    <label class="form-label" for="typeText">Lastname</label>
+                </div>
+
+                <div data-mdb-input-init class="form-outline mb-4">
+                    <input type="email" name="email" id="typeEmailX-2" class="form-control" />
+                    <label class="form-label" for="typeEmailX-2">Email</label>
+                </div>
+
+                <div data-mdb-input-init class="form-outline mb-4">
+                    <input type="password" name="password" id="show-password-input-2" class="form-control" />
+                    <label class="form-label" for="show-password-input-2">Password</label>
+                </div>
+
+                <div data-mdb-input-init class="form-outline mb-4">
+                    <input type="password" name="confirm_password" id="show-password-input-2" class="form-control" />
+                    <label class="form-label" for="show-password-input-2">Confirm Password</label>
+                </div>
+
+                <!-- Checkbox -->
+                <div class="form-check d-flex justify-content-start mb-4">
+                    <input class="form-check-input" type="checkbox" value="" id="form1Example3" />
+                    <label class="form-check-label" for="form1Example3"> Remember password </label>
+                </div>
+
+                <button data-mdb-button-init data-mdb-ripple-init class="btn btn-primary btn-lg btn-block" type="submit">Register</button>
+            </form>
+
+            <hr class="my-4">
+
+            <h5> Already Have an account? <a href="{{ url_for('index') }}">Log In</a> </h5>
+
+            <!---
+            <button data-mdb-button-init data-mdb-ripple-init class="btn btn-lg btn-block btn-primary" style="background-color: #dd4b39;"
+              type="submit"><i class="fab fa-google me-2"></i> Sign in with google</button>
+            <button data-mdb-button-init data-mdb-ripple-init class="btn btn-lg btn-block btn-primary mb-2" style="background-color: #3b5998;"
+              type="submit"><i class="fab fa-facebook-f me-2"></i>Sign in with facebook</button>
+            -->
+
+            {% if message %}
+            <script>
+              alert("{{ message }}");
+            </script>
+            {% endif %}
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
